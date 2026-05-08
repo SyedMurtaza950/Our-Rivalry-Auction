@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+PALAR SUPER LEAGUE
+</title>
+
+<link
+rel="stylesheet"
+href="style.css"
+/>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<!-- SIDEBAR -->
+
+<div
+id="sidebar"
+class="sidebar"
+>
+
+<h2 class="menu-title">
+🏏 PSL Menu
+</h2>
+
+<ul class="menu-list">
+
+<li onclick="goHome()">
+🏠 Home
+</li>
+
+<li onclick="goPreviously()">
+📜 Previously
+</li>
+
+<li onclick="goAbout()">
+ℹ️ About
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTAINER -->
+
+<div class="container">
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div
+class="hamburger"
+onclick="toggleMenu()"
+>
+☰
+</div>
+
+<div class="logo-section">
+
+<div class="logo-circle">
+🏆
+</div>
+
+<div class="logo-text">
+PALAR SUPER LEAGUE
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE TITLE -->
+
+<h1 class="main-title glow-text">
+🏏 PALAR SUPER LEAGUE
+</h1>
+
+<p class="sub-title">
+Professional Friendly Cricket Auction System
+</p>
+
+<!-- AUCTION SETUP -->
+
+<div class="card fade-in">
+
+<h2 class="section-title">
+Auction Setup
+</h2>
+
+<input
+type="text"
+id="bidder1Input"
+placeholder="Legends 11 Owner Name"
+/>
+
+<input
+type="text"
+id="bidder2Input"
+placeholder="Ghadeer 11 Owner Name"
+/>
+
+<input
+type="text"
+id="playerInput"
+placeholder="Enter Player Name"
+/>
+
+<button
+class="add-btn"
+onclick="addPlayer()"
+>
+ADD PLAYER
+</button>
+
+<ul
+id="playerList"
+class="player-list"
+></ul>
+
+<div
+class="info-box"
+id="auctionInfo"
+>
+Add players to calculate purse automatically.
+</div>
+
+<button
+class="start-btn"
+onclick="startAuction()"
+>
+START AUCTION
+</button>
+
+</div>
+
+<!-- AUCTION LIVE SECTION -->
+
+<div
+id="auctionSection"
+class="hidden"
+>
+
+<div class="card player-box fade-in">
+
+<!-- TIMER -->
+
+<div class="timer-box">
+⏳ <span id="timer">15</span>s
+</div>
+
+<!-- CURRENT PLAYER -->
+
+<div
+class="current-player glow-text"
+id="currentPlayer"
+>
+Player
+</div>
+
+<!-- CURRENT BID -->
+
+<div class="current-price">
+₹ <span id="currentBid">1</span> Cr
+</div>
+
+<!-- TURN -->
+
+<div
+class="turn-text"
+id="turnText"
+>
+Waiting for bids...
+</div>
+
+<!-- SOLD BANNER -->
+
+<div
+class="sold-banner hidden"
+id="soldBanner"
+>
+🔥 SOLD 🔥
+</div>
+
+<!-- BIDDERS -->
+
+<div class="bidder-section">
+
+<!-- TEAM 1 -->
+
+<div class="bidder-card hover-card">
+
+<h2 class="team-name">
+🏆 Legends 11
+</h2>
+
+<h3
+class="owner-name"
+id="bidder1Name"
+>
+Owner
+</h3>
+
+<div class="money">
+💰 Balance:
+₹ <span id="money1">0</span> Cr
+</div>
+
+<div class="money">
+👥 Players:
+<span id="count1">0</span>
+</div>
+
+<button
+class="bid-btn"
+onclick="placeBid(1)"
+>
+BID +1 CR
+</button>
+
+<div class="team-box">
+
+<h3>Squad</h3>
+
+<ul id="team1"></ul>
+
+</div>
+
+</div>
+
+<!-- TEAM 2 -->
+
+<div class="bidder-card hover-card">
+
+<h2 class="team-name">
+🔥 Ghadeer 11
+</h2>
+
+<h3
+class="owner-name"
+id="bidder2Name"
+>
+Owner
+</h3>
+
+<div class="money">
+💰 Balance:
+₹ <span id="money2">0</span> Cr
+</div>
+
+<div class="money">
+👥 Players:
+<span id="count2">0</span>
+</div>
+
+<button
+class="bid-btn"
+onclick="placeBid(2)"
+>
+BID +1 CR
+</button>
+
+<div class="team-box">
+
+<h3>Squad</h3>
+
+<ul id="team2"></ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SOLD BUTTON -->
+
+<button
+class="sold-btn"
+onclick="soldPlayer()"
+>
+PLAYER SOLD
+</button>
+
+<!-- WINNER TEXT -->
+
+<div
+class="winner-text glow-text"
+id="winnerText"
+></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
